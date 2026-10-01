@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Aguachica Tourism — Discover the city / Descubre la ciudad</title>
+
+  <meta
+    name="description"
+    content="A bilingual guide to tourism routes, culture, and gastronomy in Aguachica, Cesar, Colombia."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+</head>
+
+<body>
+
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow" data-ui="heroEyebrow">
+            Local tourism guide
+          </span>
+
+          <h1 data-ui="heroTitle">
+            Discover Aguachica, Cesar
+          </h1>
+
+          <p class="hero-lede" data-ui="heroLede">
+            A visitor's guide to the routes, culture, and flavors of Aguachica
+            — curated by someone who calls it home.
+          </p>
+
+          <a href="#sections" class="btn btn-primary" data-ui="heroCta">
+            Explore the sections
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- UBICACIÓN Y MAPA -->
+    <section class="context-section">
+      <div class="container">
+
+        <div class="context-visual">
+
+          <!-- Columna izquierda -->
+          <div class="context-content">
+            <h2 data-ui="contextMapTitle">
+              Where is Aguachica?
+            </h2>
+
+            <p data-ui="contextMapText">
+              Aguachica sits in the southern part of the Cesar department,
+              along the Magdalena Medio valley.
+            </p>
+
+            <div class="fact-tags">
+              <span class="fact-tag" data-en>
+                Cesar Department
+              </span>
+
+              <span class="fact-tag" data-es>
+                Departamento del Cesar
+              </span>
+
+              <span class="fact-tag" data-en>
+                Region: Magdalena Medio
+              </span>
+
+              <span class="fact-tag" data-es>
+                Región: Magdalena Medio
+              </span>
+
+              <span class="fact-tag" data-en>
+                Climate: Warm tropical
+              </span>
+
+              <span class="fact-tag" data-es>
+                Clima: Cálido tropical
+              </span>
+
+              <span class="fact-tag" data-en>
+                Demonym: Aguachiquense · Morrocoyero
+              </span>
+
+              <span class="fact-tag" data-es>
+                Gentilicio: Aguachiquense · Morrocoyero
+              </span>
+            </div>
+
+            <a
+              href="routes.html"
+              class="btn btn-outline"
+              data-ui="viewFullMap"
+            >
+              View the full route map
+            </a>
+          </div>
+
+          <!-- Columna derecha -->
+          <div class="context-map-wrapper">
+            <div
+              id="context-map"
+              class="context-map"
+              aria-label="Map showing Aguachica, Cesar"
+            ></div>
+
+            <div class="context-map-label">
+              <span class="locator-dot"></span>
+              Aguachica, Cesar
+            </div>
+
+            <div id="locator-inset" class="map-inset"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section id="sections" class="sections-section">
+      <div class="container">
+
+        <div class="section-heading-main">
+          <h2 data-ui="sectionsTitle">
+            Explore by category
+          </h2>
+        </div>
+
+        <!-- JavaScript inserta aquí las cuatro tarjetas -->
+        <div class="section-grid" id="section-grid"></div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts de contenido e idioma -->
+  <script src="js/content.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/nav.js"></script>
+
+  <!-- Leaflet debe cargarse antes de map.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/map.js"></script>
+
+  <script>
+    renderNav("", "home");
+
+    buildContextMap(
+      "context-map",
+      "js/cesar-municipios.geo.json"
+    );
+
+    buildLocatorInset("locator-inset");
+
+    const ICONS = {
+      nature: `
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22V12"/>
+          <path d="M12 12C12 7 9 4 5 3c0 5 2 8 7 9Z"/>
+          <path d="M12 12c0-5 3-8 7-9 0 5-2 8-7 9Z"/>
+        </svg>
+      `,
+
+      parks: `
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 7 10h3l-4 6h4v5h4v-5h4l-4-6h3Z"/>
+        </svg>
+      `,
+
+      culture: `
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 21h16"/>
+          <path d="M5 21V10M9 21V10M15 21V10M19 21V10"/>
+          <path d="M3 10l9-6 9 6"/>
+        </svg>
+      `,
+
+      food: `
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M9 12v9"/>
+          <path d="M17 3c-1.5 0-3 1.5-3 4v3h3M17 10v11"/>
+        </svg>
+      `
+    };
+
+    const CATEGORY_IMAGES = {
+      nature: "images/bosque3.png",
+      parks: "images/ciudadela.png",
+      culture: "images/muro-centrocultural.png",
+      food: "images/muro-sanroque2.png"
+    };
+
+    function renderSectionGrid() {
+      const lang = getLang();
+      const grid = document.getElementById("section-grid");
+
+      if (!grid || !Array.isArray(SECTIONS)) {
+        return;
+      }
+
+      grid.innerHTML = SECTIONS.map((section) => {
+        const items = section.subsections.map((sub) => {
+          const label = sub[lang].title;
+
+          return `
+            <li>
+              <a href="${sub.page}">${label}</a>
+            </li>
+          `;
+        }).join("");
+
+        const count = section.subsections.length;
+
+        const countLabel = lang === "en"
+          ? `${count} places to visit`
+          : `${count} lugares para visitar`;
+
+        const cover = CATEGORY_IMAGES[section.id];
+
+        const imageBlock = cover
+          ? `
+            <div class="section-card-image">
+              <img src="${cover}" alt="${section[lang].title}">
+              <div class="section-card-image-overlay"></div>
+              <span class="card-icon">${ICONS[section.id]}</span>
+            </div>
+          `
+          : `
+            <div class="section-card-body-icon">
+              <span class="card-icon" style="position: static;">
+                ${ICONS[section.id]}
+              </span>
+            </div>
+          `;
+
+        return `
+          <article class="section-card" data-accent="${section.id}">
+            ${imageBlock}
+
+            <div class="section-card-body">
+              <span class="tag">${countLabel}</span>
+
+              <h3>${section[lang].title}</h3>
+
+              <p>${section[lang].desc}</p>
+
+              <ul>${items}</ul>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    renderSectionGrid();
+
+    document.addEventListener("langchange", renderSectionGrid);
+  </script>
+
+</body>
+</html>

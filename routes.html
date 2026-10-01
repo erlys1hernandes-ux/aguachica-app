@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Map — Aguachica Tourism</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <div class="container page-header">
+      <h1 data-ui="routesTitle">All routes on one map</h1>
+      <p data-ui="routesText">Every experience featured in this guide, plotted together. Click a pin to see the details right here.</p>
+    </div>
+
+    <div class="container">
+      <div class="routes-layout">
+        <div id="routes-map" class="map-box"></div>
+        <aside id="routes-panel" class="routes-panel">
+          <p class="panel-empty" data-en="Click a marker on the map to see details here." data-es="Haz clic en un marcador del mapa para ver los detalles aquí."></p>
+        </aside>
+      </div>
+      <p class="note" data-en="Marker positions are approximate — replace with exact coordinates before publishing." data-es="Las posiciones de los marcadores son aproximadas — reemplázalas con coordenadas exactas antes de publicar."></p>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/content.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/map.js"></script>
+  <script>
+    renderNav("", "routes");
+    const map = buildRoutesMap("routes-map", "routes-panel");
+
+    // Re-render whichever place is showing, in the newly selected language —
+    // no need to rebuild the whole map, just refresh the panel text.
+    document.addEventListener("langchange", () => {
+     if (map._rerenderCurrentPanel) map._rerenderCurrentPanel();
+  });
+  </script>
+</body>
+</html>

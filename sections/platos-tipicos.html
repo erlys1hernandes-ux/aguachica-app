@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platos Típicos — Aguachica Tourism</title>
+  <meta name="description" content="Descubre los platos típicos de Aguachica, Cesar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <section class="container page-header" aria-labelledby="page-title">
+      <span class="eyebrow-page" data-en>Gastronomy &amp; Commerce</span>
+      <span class="eyebrow-page" data-es>Gastronomía y Comercio</span>
+      <h1 id="page-title">Platos Típicos</h1>
+      <p data-en>The traditional dishes that define Aguachica's food identity: sancocho, viudo de bocachico, and more.</p>
+      <p data-es>Los platos tradicionales que definen la identidad gastronómica de Aguachica: sancocho, viudo de bocachico y más.</p>
+    </section>
+
+    <section class="container experiences-section" aria-labelledby="experiences-title">
+  <div id="experience-list"></div>
+</section>
+
+    <div class="container subsection-navigation">
+  <a href="../index.html#sections" class="btn btn-outline" data-ui="backToSection">Back to sections</a>
+  <a id="next-link" class="btn btn-solid" href="#"></a>
+</div>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="../js/content.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nav.js"></script>
+  <script>
+    const SUBSECTION_ID = "platos-tipicos";
+    renderNav("../", null);
+    const data = getSubsectionById(SUBSECTION_ID);
+
+    function renderExperiences() {
+      const lang = getLang();
+      const list = document.getElementById("experience-list");
+      list.innerHTML = data.sub.experiences.map((exp) => `
+        <article class="experience">
+          ${exp.image
+            ? `<div class="experience-media"><img src="${exp.image}" alt="${exp[lang].title}" loading="lazy"></div>`
+            : `<div class="experience-media"><div class="photo-placeholder"><span>${UI[lang].photoPlaceholder} — ${exp[lang].title}</span></div></div>`
+          }
+          <div class="experience-content">
+            <span class="experience-number">${String(data.sub.experiences.indexOf(exp) + 1).padStart(2, "0")}</span>
+            <h3>${exp[lang].title}</h3>
+            <p>${exp[lang].text}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    renderExperiences();
+    document.addEventListener("langchange", renderExperiences);
+
+    function renderNextLink() {
+  const lang = getLang();
+  const next = getNextSubsection(SUBSECTION_ID);
+  const link = document.getElementById("next-link");
+  if (!next) return;
+
+  const fileName = next.sub.page.split("/").pop();
+  link.href = fileName;
+
+  const label = lang === "en" ? "Next" : "Siguiente";
+  link.textContent = `${label}: ${next.sub[lang].title} →`;
+}
+
+renderNextLink();
+document.addEventListener("langchange", renderNextLink);
+  </script>
+</body>
+</html>
