@@ -15,7 +15,7 @@
     <section class="container page-header" aria-labelledby="page-title">
       <span class="eyebrow-page" data-en>Gastronomy &amp; Commerce</span>
       <span class="eyebrow-page" data-es>Gastronomía y Comercio</span>
-      <h1 id="page-title">Platos Típicos</h1>
+      <h1 id="page-title">Platos típicos</h1>
       <p data-en>The traditional dishes that define Aguachica's food identity: sancocho, viudo de bocachico, and more.</p>
       <p data-es>Los platos tradicionales que definen la identidad gastronómica de Aguachica: sancocho, viudo de bocachico y más.</p>
     </section>
@@ -38,6 +38,8 @@
     const SUBSECTION_ID = "platos-tipicos";
     renderNav("../", null);
     const data = getSubsectionById(SUBSECTION_ID);
+    renderPageTitle(data.sub);
+document.addEventListener("langchange", () => renderPageTitle(data.sub));
 
     function renderExperiences() {
       const lang = getLang();

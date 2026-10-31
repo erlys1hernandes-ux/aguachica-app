@@ -38,6 +38,8 @@
     const SUBSECTION_ID = "restaurante-sanroque";
     renderNav("../", null);
     const data = getSubsectionById(SUBSECTION_ID);
+    renderPageTitle(data.sub);
+document.addEventListener("langchange", () => renderPageTitle(data.sub));
 
     function renderExperiences() {
       const lang = getLang();
