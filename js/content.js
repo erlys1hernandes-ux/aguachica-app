@@ -277,7 +277,7 @@ const SECTIONS = [
         coords: { lat: 8.309716169716802, lng: -73.62418480940055 },
         experiences: [
           {
-            image: "../images/muro-sanroque.jpg",
+            image: "../images/muro-sanroque2.jpg",
             en: { title: "A place with history on its walls",
               text: "Located across from San Roque Park, this restaurant decorates its walls with old photographs of the city, including a picture of San Roque himself, connecting each meal with a visual reminder of Aguachica’s history and identity." },
             es: { title: "Un lugar con historia en sus paredes",
