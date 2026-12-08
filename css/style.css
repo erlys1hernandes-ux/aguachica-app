@@ -1911,3 +1911,12 @@ p {
     min-height: 300px;
   }
 }
+.image-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #666;
+  font-style: italic;
+  
+}
+.experience-content strong { color: var(--color-green); }

@@ -108,9 +108,9 @@ const SECTIONS = [
           {
             image: "../images/bosque-aguil.jpg",
             en: { title: "Nature trail",
-              text: "Located just a few minutes from downtown Aguachica, Bosque El Agüil is a 6-hectare urban green space that serves as one of the city’s main “lungs.” This forest is home to more than 70 species of native trees and features shaded trails, making it a peaceful retreat where residents and tourists can unwind and enjoy nature." },
+              text: "Located just a few minutes from downtown Aguachica, Bosque El Agüil is a 6-hectare urban green space that serves as one of the city’s main “lungs.” This forest is home to more than 70 species of native trees and features shaded trails, making it a peaceful retreat where residents and tourists can unwind and enjoy nature. <strong>Hours: Monday to Saturday, 4:30 a.m. to 10:00 p.m.; Sundays, 5:00 a.m. to 12:00 noon.</strong>" },
             es: { title: "Sendero natural",
-              text: "Situado a tan solo unos minutos del centro de Aguachica, el Bosque El Agüil es un espacio verde urbano de 6 hectáreas que funciona como uno de los principales pulmones de la ciudad. Este bosque protege más de 70 especies de árboles nativos y ofrece senderos sombreados, lo que lo convierte en un refugio de paz donde residentes y turistas pueden desconectar y disfrutar de la naturaleza." }
+              text: "Situado a tan solo unos minutos del centro de Aguachica, el Bosque El Agüil es un espacio verde urbano de 6 hectáreas que funciona como uno de los principales pulmones de la ciudad. Este bosque protege más de 70 especies de árboles nativos y ofrece senderos sombreados, lo que lo convierte en un refugio de paz donde residentes y turistas pueden desconectar y disfrutar de la naturaleza. <strong>Horario: lunes a sábado, de 4:30 a. m. a 10:00 p. m.; domingos, de 5:00 a. m. a 12:00 p. m.</strong>" }
           },
           {
             image: "../images/bosque3.jpg",
@@ -152,9 +152,9 @@ const SECTIONS = [
           {
             image: "../images/iglesia-sanroque.jpg",
             en: { title: "Parroquia de San Roque",
-              text: "The park is dominated by the Parish Church of San Roque, a historic church built in the mid-19th century and renovated in 1945. As the church that gives the city its name, it defines the square’s identity and remains the focal point of Aguachica’s most important patron saint festivities." },
+              text: "The park is dominated by the Parish Church of San Roque, a historic church built in the mid-19th century and renovated in 1945. As the church that gives the city its name, it defines the square’s identity and remains the focal point of Aguachica’s most important patron saint festivities. <strong>Mass times: Monday to Saturday, 6:30 a.m., 12:00 noon, 5:00 p.m. and 7:00 p.m.; Sundays, 7:00, 8:30 and 10:00 a.m., 12:00 noon, 5:00 p.m. and 7:00 p.m.</strong>" },
             es: { title: "Parroquia de San Roque",
-              text: "El parque está presidido por la Parroquia de San Roque, una iglesia histórica construida a mediados del siglo XIX y renovada en 1945. Como el templo que le da nombre a la ciudad, define la identidad de la plaza y sigue siendo el punto central de las festividades patronales más relevantes de Aguachica." }
+              text: "El parque está presidido por la Parroquia de San Roque, una iglesia histórica construida a mediados del siglo XIX y renovada en 1945. Como el templo que le da nombre a la ciudad, define la identidad de la plaza y sigue siendo el punto central de las festividades patronales más relevantes de Aguachica. <strong>Eucaristías: lunes a sábado, 6:30 a. m., 12:00 m., 5:00 p. m. y 7:00 p. m.; domingos, 7:00, 8:30 y 10:00 a. m., 12:00 m., 5:00 y 7:00 p. m.</strong>" }
           },
           {
             image: "../images/atardecer-parque.jpg",
@@ -180,6 +180,7 @@ const SECTIONS = [
               text: "El Parque Ciudadela de la Paz es uno de los espacios verdes más amplios de Aguachica, popular para reuniones familiares, picnics y partidos informales de fútbol. Su diseño abierto y aire fresco lo convierten en un destino favorito los domingos, cuando los locales llegan en gran número a pasar el día al aire libre." }
           },
           {
+            imageNote: true,
             image: "../images/cometas.jpg",
             en: { title: "Kite day",
               text: "Every year, the park hosts the beloved “Kite Day,” one of Aguachica’s most joyful festivals. On that day, the sky above the Ciudadela is filled with multicolored kites flown by families and friends, transforming the park into a vast canvas of color that celebrates the city’s community spirit." },
@@ -187,6 +188,7 @@ const SECTIONS = [
               text: "Cada año, el parque acoge el querido “Día de las Cometas,” una de las fiestas más alegres de Aguachica. Ese día, el cielo sobre la Ciudadela se viste de cometas multicolores que familias y amigos hacen volar, convirtiendo el parque en un gran lienzo de color que celebra la identidad comunitaria de la ciudad." }
           },
           {
+            imageNote: true,
             image: "../images/votacion.jpg",
             en: { title: "Born from a community vote",
               text: "The Ciudadela de la Paz came into being following a public consultation led by a former mayor, a process that also spurred the creation of educational institutions in the area. For many residents, this space embodies a symbol of civic pride and community-driven growth." },
@@ -254,6 +256,7 @@ const SECTIONS = [
               text: "Del 7 al 20 de agosto, Aguachica celebra sus fiestas patronales con una mezcla única de devoción y festividad. Durante estas jornadas, la Novena al Patrono San Roque convive con torneos deportivos, conciertos de música en vivo y coloridas celebraciones callejeras de estilo carnaval, logrando convocar a toda la ciudad en una tradición que se renueva cada año." }
           },
           {
+            imageNote: true,
             image: "../images/fiestas.jpg",
             en: { title: "The heart of the celebration",
               text: "The celebrations center on a parade through the city's Calle 5, culminating in cultural performances at the Polideportivo Las Ferias, the main venue of the patron saint festivities. August 16 is also the city's birthday, combining religious devotion with civic pride on a single date deeply rooted in Aguachica's calendar." },
@@ -286,9 +289,9 @@ const SECTIONS = [
           {
             image: "../images/comida-sanroque.jpg",
             en: { title: "All-day dining",
-              text: "Restaurante San Roque serves breakfast, lunch, and dinner, making it a reliable stop for tourists passing through and locals alike at any time of the day. Its central location means it's rarely far from wherever your route through the city takes you." },
+              text: "Restaurante San Roque serves breakfast, lunch, and dinner, making it a reliable stop for tourists passing through and locals alike at any time of the day. Its central location means it's rarely far from wherever your route through the city takes you. <strong>Hours: every day, 8:00 a.m. to 10:00 p.m.</strong>" },
             es: { title: "Servicio todo el día",
-              text: "El Restaurante San Roque ofrece desayuno, almuerzo y cena, siendo una parada confiable tanto para turistas de paso como para locales a cualquier hora del día. Su ubicación central hace que rara vez esté lejos de donde te lleve tu recorrido por la ciudad." }
+              text: "El Restaurante San Roque ofrece desayuno, almuerzo y cena, siendo una parada confiable tanto para turistas de paso como para locales a cualquier hora del día. Su ubicación central hace que rara vez esté lejos de donde te lleve tu recorrido por la ciudad. <strong>Horario: todos los días, de 8:00 a. m. a 10:00 p. m.</strong>" }
           },
           {
             image: "../images/muro-sanroque2.jpg",
@@ -323,9 +326,9 @@ const SECTIONS = [
           {
             image: "../images/papas-rellenas.jpg",
             en: { title: "Doña Ángela's Fried Foods",
-              text: "Doña Ángela’s food stand has been a beloved staple of Aguachica’s street food scene for over 40 years, renowned for its delicious fried foods such as empanadas, stuffed potatoes, and carimañolas. This spot is a testament to everyday culinary traditions—the ones that don’t appear in tourist guides but define the culinary identity of the town’s residents." },
+              text: "Doña Ángela’s food stand has been a beloved staple of Aguachica’s street food scene for over 40 years, renowned for its delicious fried foods such as empanadas, stuffed potatoes, and carimañolas. This spot is a testament to everyday culinary traditions—the ones that don’t appear in tourist guides but define the culinary identity of the town’s residents. <strong>Hours: every day, from 6:00 a.m.</strong>" },
             es: { title: "Los fritos de Doña Ángela",
-              text: "El puesto de Doña Ángela lleva más de 40 años siendo un referente afectivo de la comida callejera en Aguachica, reconocido por sus deliciosos fritos como empanadas, papas rellenas y carimañolas. Este espacio es un testimonio de las costumbres culinarias del día a día, esas que no aparecen en las guías turísticas pero que definen la identidad alimentaria de los habitantes." }
+              text: "El puesto de Doña Ángela lleva más de 40 años siendo un referente afectivo de la comida callejera en Aguachica, reconocido por sus deliciosos fritos como empanadas, papas rellenas y carimañolas. Este espacio es un testimonio de las costumbres culinarias del día a día, esas que no aparecen en las guías turísticas pero que definen la identidad alimentaria de los habitantes. <strong>Horario: todos los días, desde las 6:00 a. m.</strong>" }
           }
         ]
       }

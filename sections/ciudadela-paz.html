@@ -46,8 +46,8 @@ document.addEventListener("langchange", () => renderPageTitle(data.sub));
       const list = document.getElementById("experience-list");
       list.innerHTML = data.sub.experiences.map((exp) => `
         <article class="experience">
-          ${exp.image
-            ? `<div class="experience-media"><img src="${exp.image}" alt="${exp[lang].title}" loading="lazy"></div>`
+           ${exp.image
+            ? `<div class="experience-media"><img src="${exp.image}" alt="${exp[lang].title}" loading="lazy">${exp.imageNote ? `<span class="image-note">${lang === "en" ? "Reference image" : "Imagen de referencia"}</span>` : ""}</div>`
             : `<div class="experience-media"><div class="photo-placeholder"><span>${UI[lang].photoPlaceholder} — ${exp[lang].title}</span></div></div>`
           }
           <div class="experience-content">
